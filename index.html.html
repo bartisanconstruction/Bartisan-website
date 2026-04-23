@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bartisan Construction | Serving the 518</title>
+  <meta name="description" content="Owner-operated roofing, siding, decks, repairs, and exterior construction. Serving the 518. Call Bartisan Construction at (518) 698-6201." />
+  <style>
+    :root {
+      --bg: #111111;
+      --panel: #1b1b1b;
+      --panel-2: #242424;
+      --text: #f5f5f5;
+      --muted: #c8c8c8;
+      --accent: #d7a12a;
+      --border: #343434;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    .topbar {
+      background: #0b0b0b;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .cta-btn {
+      background: var(--accent);
+      color: #111;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      display: inline-block;
+    }
+    .hero {
+      padding: 78px 0 54px;
+      background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.7)),
+        linear-gradient(135deg, #202020, #111111 60%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 14px; }
+    h1 { font-size: clamp(2rem, 4vw, 3.6rem); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    h3 { font-size: 1.2rem; }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 720px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: transparent;
+      font-weight: 700;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .hero-card ul {
+      margin: 16px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+    .section {
+      padding: 64px 0;
+    }
+    .section-header {
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+    .section-header p { color: var(--muted); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card p, .split p, .contact p, .about p { color: var(--muted); }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .checklist {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--muted);
+    }
+    .checklist div {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 16px;
+      font-weight: 700;
+    }
+    .contact {
+      background: linear-gradient(180deg, var(--panel), #141414);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .contact-box {
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .label {
+      color: var(--accent);
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .footer {
+      padding: 26px 0 40px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .split, .contact-grid, .cards, .gallery {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <div class="brand">Bartisan <span>Construction</span></div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#work">Our Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="cta-btn" href="tel:15186986201">Call (518) 698-6201</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Serving the 518</div>
+        <h1>Owner-operated exterior construction that actually picks up the phone.</h1>
+        <p>
+          Bartisan Construction handles roofing, siding, decks, repairs, and tough exterior jobs with hands-on service from a small local business. No giant-company runaround. Just real work, straight answers, and quality that holds up.
+        </p>
+        <div class="hero-actions">
+          <a class="cta-btn" href="tel:15186986201">Call Now</a>
+          <a class="btn-outline" href="#contact">Request an Estimate</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>What homeowners call us for</h3>
+        <ul>
+          <li>Roof repairs and full roof replacements</li>
+          <li>Siding repairs, storm damage, and reinstallation</li>
+          <li>Deck builds, rebuilds, and exterior upgrades</li>
+          <li>Emergency leak and damage response when possible</li>
+          <li>Honest assessment of whether you need a repair or full replacement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2>Services</h2>
+        <p>Built for the kind of jobs homeowners actually need handled — from small repairs to full exterior projects.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <h3>Roofing</h3>
+          <p>Roof repairs, leak troubleshooting, flashing issues, roof boot replacements, storm damage, metal roofing, and full roof replacement work.</p>
+        </div>
+        <div class="card">
+          <h3>Siding</h3>
+          <p>Wind damage repairs, missing or loose siding fixes, siding replacement, and practical repairs to buy time when a full job is not in the budget yet.</p>
+        </div>
+        <div class="card">
+          <h3>Decks</h3>
+          <p>New deck builds, rebuilds, stairs, and exterior carpentry work that improves both the look and function of your home.</p>
+        </div>
+        <div class="card">
+          <h3>Repairs</h3>
+          <p>Owner-run troubleshooting for the jobs that bigger outfits do not want to mess with. We find the issue, explain it clearly, and get it handled right.</p>
+        </div>
+        <div class="card">
+          <h3>Storm & Damage Work</h3>
+          <p>Wind, leak, tree, and exterior damage response. When possible, we try to get there fast and stop further damage before it gets worse.</p>
+        </div>
+        <div class="card">
+          <h3>More Exterior Work</h3>
+          <p>Fascia, soffit, gutters, and other exterior construction needs. If it is outside and needs work, ask us about it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container split">
+      <div class="about">
+        <div class="section-header">
+          <h2>About Bartisan Construction</h2>
+          <p>
+            We are a small, hands-on construction business focused on exterior work and real customer service. That means you are not dealing with a salesman who disappears after the contract is signed. You are dealing with the business owner and a crew that cares about the finished job.
+          </p>
+          <p>
+            Our style is simple: show up, communicate clearly, do solid work, and treat people right.
+          </p>
+        </div>
+      </div>
+      <div>
+        <h3>Why customers like working with us</h3>
+        <div class="checklist">
+          <div>Owner-operated and hands-on</div>
+          <div>Small business service without the big-company headache</div>
+          <div>Straight answers on repair vs. replacement</div>
+          <div>Clean communication and practical solutions</div>
+          <div>Local service focused on the 518 area</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <h2>Project Photos</h2>
+        <p>Swap these placeholders out with your actual job photos and before/afters. That will make this site hit much harder.</p>
+      </div>
+      <div class="gallery">
+        <div class="gallery-item">Roof Repair / Before &amp; After</div>
+        <div class="gallery-item">Siding Repair / Wind Damage</div>
+        <div class="gallery-item">Deck Build / Stairs &amp; Finish Work</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact">
+        <div class="contact-grid">
+          <div>
+            <div class="label">Contact</div>
+            <h2>Need an estimate?</h2>
+            <p>Call, text, or reach out to talk through your project. Roofing, siding, decks, repairs, storm damage, and other exterior work.</p>
+            <p><strong>Phone:</strong> <a href="tel:15186986201">(518) 698-6201</a><br>
+            <strong>Service Area:</strong> Serving the 518</p>
+            <p><strong>Payment Options:</strong> Cash, credit cards, debit cards, PayPal, Cash App, and Venmo.</p>
+          </div>
+          <div class="contact-box">
+            <div class="label">Simple lead form</div>
+            <p><strong>Name:</strong> Your Name</p>
+            <p><strong>Phone:</strong> Your Number</p>
+            <p><strong>Project Type:</strong> Roofing / Siding / Deck / Repair</p>
+            <p><strong>Message:</strong> Tell us what is going on and the best time to reach you.</p>
+            <p>This box can be turned into a real contact form once you are ready to host the site.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      Bartisan Construction • Serving the 518 • (518) 698-6201
+    </div>
+  </footer>
+</body>
+</html>
